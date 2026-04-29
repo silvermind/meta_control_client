@@ -4,9 +4,11 @@ require "logger"
 
 module MetaControlClient
   class Configuration
-    attr_accessor :api_key, :app_slug, :mc_url, :environment,
+    attr_accessor :api_key, :app_slug, :mc_url,
                   :enabled, :visible_to, :timeout_seconds,
                   :open_timeout_seconds, :async_delivery, :logger
+
+    attr_reader :environment
 
     def initialize
       @enabled              = true
@@ -14,8 +16,16 @@ module MetaControlClient
       @open_timeout_seconds = 1.0
       @async_delivery       = true
       @visible_to           = ->(_controller) { true }
-      @environment          = defined?(Rails) ? Rails.env.to_s : "development"
+      self.environment      = defined?(Rails) ? Rails.env : "development"
       @logger               = defined?(Rails) && Rails.respond_to?(:logger) ? Rails.logger : Logger.new($stdout)
+    end
+
+    # Coerce to a plain String — `Rails.env` returns an
+    # ActiveSupport::EnvironmentInquirer (a String subclass). Sidekiq's
+    # strict_args mode rejects subclasses, so we normalize at the
+    # boundary to keep the §8 context payload JSON-native.
+    def environment=(value)
+      @environment = value.nil? ? nil : value.to_s
     end
 
     def validate!

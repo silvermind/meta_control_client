@@ -1,4 +1,6 @@
 <%# Offcanvas shell. Body is fetched async by the gem's vanilla JS. See 01_design.md §3.7. %>
+<%# CSS + JS are inlined so the helper drops in regardless of the host's asset pipeline. %>
+<style data-mc-asset="css"><%= MetaControlClient::Helpers.drawer_css.html_safe %></style>
 <div class="mc-drawer-root">
   <button type="button"
           class="mc-drawer-trigger"
@@ -22,3 +24,4 @@
     </div>
   </aside>
 </div>
+<%= javascript_tag MetaControlClient::Helpers.drawer_js, data: { "mc-asset" => "js" } %>

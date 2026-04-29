@@ -26,3 +26,4 @@
 .mc-drawer-root [data-mc-drawer-body] { padding: 16px; }
 .mc-drawer-root .mc-drawer-loading { color: #888; }
 .mc-drawer-root .mc-drawer-error { color: #b00020; }
+.mc-drawer-root .mc-drawer-thanks { color: #2e7d32; font-weight: bold; }

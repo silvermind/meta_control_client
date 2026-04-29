@@ -40,6 +40,23 @@ RSpec.describe MetaControlClient::Configuration do
     end
   end
 
+  describe "#environment=" do
+    it "coerces to a plain String (defends against ActiveSupport::EnvironmentInquirer)" do
+      env_inquirer = Class.new(String) { def production?; self == "production"; end }.new("development")
+      cfg = described_class.new
+      cfg.environment = env_inquirer
+
+      expect(cfg.environment.class).to eq(String)
+      expect(cfg.environment).to eq("development")
+    end
+
+    it "preserves nil" do
+      cfg = described_class.new
+      cfg.environment = nil
+      expect(cfg.environment).to be_nil
+    end
+  end
+
   describe "#inspect" do
     it "redacts the api_key" do
       cfg = described_class.new

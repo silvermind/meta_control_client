@@ -11,12 +11,9 @@ module MetaControlClient
         helper MetaControlClient::Helpers if defined?(MetaControlClient::Helpers)
       end
     end
-
-    initializer "meta_control_client.assets" do |app|
-      next unless app.config.respond_to?(:assets)
-
-      app.config.assets.precompile += %w[meta_control_client.js meta_control_client.css]
-    end
+    # Note: drawer CSS + JS are inlined into the shell partial (see
+    # _shell.html.erb / Helpers.drawer_{css,js}) so this gem doesn't
+    # depend on the host using Sprockets/Propshaft/importmap/esbuild.
   end
 end
 
