@@ -1,11 +1,17 @@
 # frozen_string_literal: true
 
+# The gem auto-disables when MC_API_KEY / MC_URL aren't set so CI and
+# local dev without credentials don't crash on boot. Set both env vars
+# in any environment where you want the drawer to actually call MC.
+mc_api_key = ENV["MC_API_KEY"]
+mc_url     = ENV["MC_URL"]
+
 MetaControlClient.configure do |c|
-  c.api_key     = ENV.fetch("MC_API_KEY")
+  c.enabled     = mc_api_key.present? && mc_url.present? && !Rails.env.test?
+  c.api_key     = mc_api_key
   c.app_slug    = "<%= Rails.application.class.module_parent_name.underscore.dasherize rescue 'my-app' %>"
-  c.mc_url      = ENV.fetch("MC_URL")
+  c.mc_url      = mc_url
   c.environment = Rails.env.to_s
-  c.enabled     = !Rails.env.test?
 
   # Decide who can see the MC drawer trigger. Receives the controller
   # instance so you can inspect the host's auth state.
