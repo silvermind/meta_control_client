@@ -1,0 +1,24 @@
+<%# Offcanvas shell. Body is fetched async by the gem's vanilla JS. See 01_design.md §3.7. %>
+<div class="mc-drawer-root">
+  <button type="button"
+          class="mc-drawer-trigger"
+          data-mc-trigger="true"
+          aria-label="Open Meta Control">MC</button>
+  <aside class="mc-drawer"
+         data-mc-drawer="true"
+         aria-hidden="true"
+         role="dialog">
+    <div class="mc-drawer-header">
+      <h2>Meta Control</h2>
+      <button type="button"
+              class="mc-drawer-close"
+              data-mc-close="true"
+              aria-label="Close">&#x2715;</button>
+    </div>
+    <div data-mc-drawer-body="true"
+         data-mc-drawer-url="<%= meta_control_client.drawer_path %>"
+         data-mc-context="<%= context.to_json %>">
+      <div class="mc-drawer-loading">Loading&hellip;</div>
+    </div>
+  </aside>
+</div>

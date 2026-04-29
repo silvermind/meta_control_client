@@ -1,0 +1,16 @@
+<%# Rendered by DrawerController#show when Meta Control is unreachable. %>
+<div class="mc-drawer-section" data-mc-fallback="true">
+  <p class="mc-drawer-error">
+    Meta Control is temporarily unreachable. Your feedback will still be queued
+    and delivered when service resumes.
+  </p>
+  <form action="<%= meta_control_client.feedbacks_path %>" method="post">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <%= hidden_field_tag :host_path, params[:host_path] %>
+    <%= hidden_field_tag :host_controller_path, params[:host_controller_path] %>
+    <%= hidden_field_tag :host_action, params[:host_action] %>
+    <label for="mc-feedback-comment">Feedback</label>
+    <textarea id="mc-feedback-comment" name="comment" rows="4" required></textarea>
+    <button type="submit">Send</button>
+  </form>
+</div>

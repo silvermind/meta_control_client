@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+MetaControlClient.configure do |c|
+  c.api_key     = ENV.fetch("MC_API_KEY")
+  c.app_slug    = "<%= Rails.application.class.module_parent_name.underscore.dasherize rescue 'my-app' %>"
+  c.mc_url      = ENV.fetch("MC_URL")
+  c.environment = Rails.env
+  c.enabled     = !Rails.env.test?
+
+  # Decide who can see the MC drawer trigger. Receives the controller
+  # instance so you can inspect the host's auth state.
+  c.visible_to  = ->(_controller) { true }
+end

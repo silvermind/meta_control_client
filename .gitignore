@@ -1,0 +1,9 @@
+/.bundle/
+/coverage/
+/pkg/
+/spec/dummy/log/*.log
+/spec/dummy/tmp/
+/tmp/
+*.gem
+.byebug_history
+.rspec_status
